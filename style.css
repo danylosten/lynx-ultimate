@@ -1,0 +1,581 @@
+/* Змінні з макета Figma: кольори, шрифти, ширина контейнера та бічні відступи. */
+:root {
+  --lime: #c8ff22;
+  --ink: #0b0e12;        /* майже чорний, фон header / dark-секцій */
+  --panel: #151a20;      /* картки, поля */
+  --line: #303740;       /* рамки */
+  --muted: #aab2ba;
+  --cyan: #6fe7e5;
+  --paper: #f3f5f2;      /* світлий фон */
+  --white: #ffffff;
+  --hero-shade: #07090c;
+
+  --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --radius-small: 8px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --shadow-card: 0 12px 28px rgb(11 14 18 / 14%);
+  --panel-hover: #202831;
+  --ink-hover: #26323d;
+  --lime-hover: #dcff73;
+  --error: #ff9898;
+  --focus-light: #236474;
+
+  --container: 1296px;
+  --gutter: 72px;
+}
+
+/* Внутрішні відступи й рамка входять у задані ширину та висоту елемента. */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+
+/* Спільний контейнер центрує вміст і задає бічні відступи. */
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Спільне оформлення кнопок, міток і заголовків секцій. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 48px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  text-align: center;
+  font: 800 14px/1 var(--font-body);
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s, transform .2s;
+}
+.btn--accent { background: var(--lime); color: var(--ink); }
+.btn--primary { background: var(--ink); color: var(--white); }
+.btn--ghost { background: transparent; border-color: var(--muted); color: var(--white); }
+.btn--accent:hover { background: var(--lime-hover); }
+.btn--primary:hover { background: var(--ink-hover); }
+.btn--ghost:hover { background: var(--ink-hover); border-color: var(--cyan); }
+.btn:active:not(:disabled) { transform: translateY(2px); }
+.btn:disabled { background: var(--line); color: var(--white); cursor: default; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: var(--radius-card);
+}
+.btn__arrow { font-size: 19px; font-weight: 700; letter-spacing: 0; }
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 800 12px/1 var(--font-body);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.section-label svg { width: 28px; height: 8px; flex: none; }
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 64px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+}
+.section-header__group { display: flex; flex-direction: column; gap: 14px; }
+
+/* Шапка сайту: логотип зліва та горизонтальна навігація справа. */
+.header {
+  position: relative;
+  height: 92px;
+  background: var(--ink);
+}
+.header .container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo__cat { width: 42px; height: 42px; }
+.logo__word {
+  font: 800 34px/1 var(--font-display);
+  letter-spacing: 2px;
+  color: var(--white);
+}
+.nav { display: flex; align-items: center; gap: 34px; }
+.nav a:not(.btn) { color: var(--white); font: 700 14px/1 var(--font-body); cursor: pointer; }
+
+/* Головний екран: фонове фото, затемнення й текст поверх нього. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  background: var(--hero-shade) url("images/lynx-field.webp") center 46% / cover no-repeat;
+  color: var(--white);
+}
+/* Псевдоелемент накладає темний градієнт на фото, щоб текст краще читався. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, rgba(7, 9, 12, .87), rgba(7, 9, 12, .62));
+}
+.hero .container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(100px, 18vw, 320px);
+  padding-block: 90px 64px;
+}
+.hero__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; max-width: 880px; }
+.tag {
+  display: inline-block;
+  padding: 8px 14px;
+  background: var(--lime);
+  color: var(--ink);
+  font: 900 12px/1 var(--font-body);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.hero__title {
+  font: 800 104px/.84 var(--font-display);
+  letter-spacing: -3px;
+  text-transform: uppercase;
+}
+.hero__text { max-width: 590px; font-size: 19px; line-height: 1.5; }
+.hero__footer { display: flex; justify-content: space-between; align-items: flex-end; }
+.scroll-cue {
+  color: var(--muted);
+  font: 800 12px/1 var(--font-body);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.season { color: var(--lime); font: 700 26px/1 var(--font-display); text-transform: uppercase; }
+
+/* Блок про команду: текст і фото в окремих колонках на широкому екрані. */
+.about { padding-block: 96px; background: var(--paper); }
+.about .container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 76px;
+  align-items: stretch;
+}
+.story { display: flex; flex-direction: column; gap: 26px; }
+.story .section-title { line-height: .95; }
+.story__text { font-size: 17px; line-height: 1.6; color: var(--panel); }
+.spirit {
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 24px;
+  background: var(--lime);
+  border-radius: 16px;
+}
+.spirit__title { font: 800 28px/1 var(--font-display); text-transform: uppercase; }
+.spirit__text { font-size: 15px; line-height: 1.5; margin-bottom: 14px; }
+.spirit .btn { align-self: flex-start; }
+.about :focus-visible, .roster :focus-visible { outline-color: var(--focus-light); }
+.photo {
+  border-radius: 28px;
+  background: linear-gradient(135deg, #cdd4cb, #aeb8ad);
+}
+.photo--team { width: 100%; height: 100%; max-height: 640px; object-fit: cover; }
+
+/* Результати турнірів: картки однакової ширини, кожна зі своїм фото. */
+.results { background: var(--ink); color: var(--white); padding-block: 104px; }
+.results .container { display: flex; flex-direction: column; gap: 48px; }
+.results .section-header__group { gap: 16px; }
+.results .section-header__text { width: 360px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.results__list { display: flex; gap: 18px; }
+.result-card {
+  flex: 1 1 0;
+  height: 270px;
+  align-items: center; justify-content: center;
+  gap: 8px;
+  padding: 26px;
+  text-align: center;
+  background: var(--panel) center / cover no-repeat;
+  background-image: linear-gradient(rgba(11, 14, 18, .68), rgba(11, 14, 18, .83)), var(--result-photo);
+  border: 1px solid var(--line);
+}
+/* Класи турнірів підставляють URL фону у спільне правило .result-card. */
+.result-card--nationals { --result-photo: url("images/ukraine-open-nationals.webp"); }
+.result-card--lion { --result-photo: url("images/lion-cup-open.webp"); }
+.result-card--eyuc { --result-photo: url("images/eyuc.webp"); }
+.result-card__name { font: 800 27px/1 var(--font-display); text-transform: uppercase; }
+.result-card__place { font: 700 14px/1 var(--font-body); color: var(--cyan); }
+
+/* Склад команди: сітка карток із фото та даними гравців. */
+.roster { background: var(--white); padding-block: 104px; }
+.roster .container { display: flex; flex-direction: column; gap: 46px; }
+.roster .section-header__note { font-size: 14px; line-height: 1; color: var(--panel); }
+.players { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.player {
+  overflow: hidden;
+  background: var(--paper);
+}
+.player__photo { width: 100%; height: 320px; object-fit: cover; background: linear-gradient(135deg, #cfd5cc, #b4bdb3); }
+.player__detail {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px;
+  min-height: 90px;
+}
+.player__id { display: flex; align-items: center; gap: 14px; }
+.player__num { font: 800 42px/1 var(--font-display); }
+.player__name { font: 800 16px/1 var(--font-body); }
+.player__pos {
+  margin-top: 4px;
+  font: 700 12px/1 var(--font-body);
+  letter-spacing: 1.2px;
+  color: var(--panel);
+}
+.badge {
+  padding: 7px 10px;
+  background: var(--lime);
+  border-radius: 999px;
+  font: 900 10px/1 var(--font-body);
+}
+
+/* Розклад, форма запису та нижній рядок сайту. */
+.join { background: var(--ink); color: var(--white); padding-block: 104px; }
+.join .container { display: flex; flex-direction: column; gap: 50px; }
+.join .section-header__intro { width: 380px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.join__content { display: flex; gap: 22px; align-items: flex-start; }
+.schedule {
+  width: 494px;
+  flex: none;
+  padding: var(--space-3);
+  background: var(--panel);
+}
+.schedule__scroll { overflow-x: auto; }
+.schedule__table { width: 100%; min-width: 360px; border-collapse: collapse; }
+.schedule__table caption {
+  padding-bottom: var(--space-2);
+  text-align: left;
+  font: 800 28px/1 var(--font-display);
+  text-transform: uppercase;
+}
+.schedule__table th, .schedule__table td {
+  padding: var(--space-2) var(--space-1);
+  text-align: left;
+  font-size: 14px;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+.schedule__table thead { color: var(--muted); }
+.schedule__table tbody th { color: var(--lime); }
+.schedule__table tbody tr:nth-child(even) { background: var(--panel-hover); }
+
+.form {
+  flex: 1;
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--panel);
+}
+
+.footer-line {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 11px; line-height: 1.2;
+}
+.footer-line__copy { color: var(--muted); }
+.footer-line__social { font-weight: 800; letter-spacing: 1.5px; }
+
+/* Внутрішнє оформлення форми: заголовок, підписи, поля вводу та стани перевірки. */
+.form h3 { font: 800 36px/1 var(--font-display); text-transform: uppercase; }
+.form__names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.form legend { margin-bottom: var(--space-1); padding: 0; font-weight: 800; }
+.form label { display: block; margin: var(--space-1) 0; color: var(--muted); font-size: 13px; font-weight: 700; }
+.form input:not([type="checkbox"]),
+.form select,
+.form textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--ink);
+  color: var(--white);
+  font: inherit;
+  color-scheme: dark;
+}
+.form textarea { resize: vertical; }
+.form .btn { justify-self: start; }
+.form :is(input, select, textarea):user-invalid { border-color: var(--error); }
+.form .form__check { display: flex; align-items: center; gap: var(--space-1); min-height: 44px; margin: 0; }
+.form__check input { width: 20px; height: 20px; margin: 0; accent-color: var(--lime); }
+.form__check input:user-invalid { outline: 2px solid var(--error); }
+.form__check input:focus-visible { outline-color: var(--cyan); }
+.form fieldset .form__note { margin-top: var(--space-1); }
+.form__note { color: var(--muted); font-size: 14px; line-height: 1.4; }
+.form__note a { text-decoration: underline; }
+
+/* Контур показує поточний елемент під час навігації клавіатурою. */
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+.logo { min-height: 44px; }
+.nav-toggle, .burger { display: none; }
+.hero__footer { gap: 16px; }
+.section-header > * { min-width: 0; }
+.results .section-header__text, .join .section-header__intro { max-width: 100%; }
+.players { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.player__detail { gap: 10px; flex-wrap: wrap; }
+.player__pos, .roster .section-header__note { line-height: 1.3; }
+
+/* До 1200 px зменшуємо відступи й обмежуємо розміри заголовків через clamp(). */
+@media (max-width: 1200px) {
+  :root { --gutter: 40px; }
+  .section-title { font-size: clamp(48px, 6vw, 64px); }
+  .hero__title { font-size: clamp(68px, 8.7vw, 104px); }
+  .about .container { gap: 36px; }
+  .photo--team { min-height: 420px; }
+  .schedule { width: 40%; }
+}
+
+/* До 900 px картки стають у дві колонки, а розклад і форма — одне під одним. */
+@media (max-width: 900px) {
+  :root { --gutter: 28px; }
+  .header { height: 76px; }
+  .nav { gap: 18px; }
+  .hero .container { gap: 140px; padding-block: 72px 48px; }
+  .about, .results, .roster, .join { padding-block: 70px; }
+  .about .container { grid-template-columns: minmax(0, 1fr); }
+  .photo--team { height: auto; min-height: 0; aspect-ratio: 4 / 3; }
+  .section-header { align-items: flex-start; flex-direction: column; gap: 16px; }
+  .results__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .result-card { height: 200px; }
+  .players { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .player__photo { height: auto; aspect-ratio: 4 / 3; }
+  .join__content { flex-direction: column; }
+  .schedule, .form { width: 100%; }
+}
+
+/* До 768 px горизонтальна навігація переходить у бургер-меню. */
+@media (max-width: 768px) {
+  .header { height: 64px; z-index: 1; }
+  .logo__cat { width: 34px; height: 34px; }
+  .logo__word { font-size: 28px; }
+  /* clip-path ховає прапорець візуально та зберігає можливість перейти до нього клавішею Tab. */
+  .nav-toggle {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+  .burger {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--lime);
+    cursor: pointer;
+  }
+  .burger span, .burger span::before, .burger span::after {
+    display: block;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+  .burger span { position: relative; }
+  .burger span::before, .burger span::after { content: ""; position: absolute; }
+  .burger span::before { transform: translateY(-7px); }
+  .burger span::after { transform: translateY(7px); }
+  .nav-toggle:focus-visible + .burger { outline: 2px solid var(--cyan); outline-offset: 3px; }
+  /* У відкритому меню середня смужка зникає, а дві інші утворюють хрестик. */
+  .nav-toggle:checked + .burger span { background: transparent; }
+  .nav-toggle:checked + .burger span::before { transform: rotate(45deg); }
+  .nav-toggle:checked + .burger span::after { transform: rotate(-45deg); }
+
+  .nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 12px var(--gutter) 20px;
+    background: var(--ink);
+    border-bottom: 1px solid var(--line);
+    visibility: hidden;
+  }
+  /* Меню видно, коли прапорець увімкнено або фокус перебуває всередині меню. */
+  .nav:focus-within, .nav-toggle:checked ~ .nav { visibility: visible; }
+  .nav a:not(.btn) { display: flex; align-items: center; min-height: 44px; font-size: 16px; }
+  .nav .btn { justify-content: center; }
+  .hero__text,
+  .story__text,
+  .spirit__text,
+  .results .section-header__text,
+  .roster .section-header__note,
+  .join .section-header__intro { font-size: 16px; }
+}
+
+@media (max-width: 600px) {
+  :root { --gutter: 20px; }
+  .section-title { font-size: clamp(36px, 9vw, 48px); }
+  .hero .container { gap: 56px; padding-block: 48px 28px; }
+  .hero__copy { gap: 20px; }
+  .hero__title { font-size: clamp(46px, 11vw, 68px); letter-spacing: -1px; }
+  .hero__footer { flex-wrap: wrap; }
+  .season { font-size: 22px; }
+  .hero .btn, .form .btn { width: 100%; justify-content: center; }
+  .about, .results, .roster, .join { padding-block: 48px; }
+  .about .container,
+  .results .container,
+  .roster .container,
+  .join .container { gap: 28px; }
+  /* На ширині до 600 px картки стають в одну колонку. */
+  .results__list, .players { grid-template-columns: minmax(0, 1fr); }
+  .result-card { height: 130px; padding: 18px; }
+  .form, .schedule { padding: var(--space-2); }
+  .footer-line { align-items: flex-start; flex-direction: column; gap: 8px; }
+}
+
+/* На дуже вузьких екранах зменшуємо поля, а ім’я та прізвище розміщуємо в різних рядках. */
+@media (max-width: 360px) {
+  :root { --gutter: 16px; }
+  .hero__title { font-size: 42px; }
+  .form__names { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Відеосекція: постер у фоні, поверх нього відео, затемнення й текст. */
+.motion {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(72px, 12vw, 170px);
+  background: var(--ink) url("images/lynx-in-motion-poster.webp") center / cover no-repeat;
+  color: var(--white);
+}
+.motion__video, .motion::before {
+  position: absolute;
+  inset: 0;
+}
+/* object-fit: cover заповнює секцію відео зі збереженням пропорцій кадру. */
+.motion__video {
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Градієнт має вищий z-index, ніж відео, але розташований під текстом. */
+.motion::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(100deg, rgba(11, 14, 18, .89), rgba(11, 14, 18, .62));
+}
+.motion__copy p { max-width: 490px; margin-block: 16px 24px; font-size: 18px; line-height: 1.5; }
+.motion__toggle {
+  min-height: 44px;
+  margin-left: 12px;
+  padding: 0 14px;
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--white);
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .motion .btn { width: 100%; justify-content: center; }
+  .motion__toggle { margin: 12px 0 0; }
+}
+
+/* Пакети тренувань */
+.pricing { padding-block: clamp(48px, 8vw, 104px); background: var(--paper); }
+.pricing .section-header { margin-bottom: var(--space-4); }
+.pricing .section-header p { max-width: 36ch; line-height: 1.5; }
+.pricing__grid { display: flex; align-items: stretch; gap: var(--space-2); reading-flow: flex-visual; }
+.plan {
+  flex: 1;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--panel);
+  color: var(--white);
+  border: 2px solid var(--line);
+  transition: background-color .2s, box-shadow .2s, transform .2s;
+}
+.plan:hover, .plan:focus-within { background: var(--panel-hover); box-shadow: var(--shadow-card); }
+.plan:hover { transform: translateY(-4px); }
+.plan--featured { border-color: var(--lime); }
+.plan__badge {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+}
+.plan__name { font: 800 32px/1 var(--font-display); text-transform: uppercase; }
+.plan__price { font-size: 26px; font-weight: 800; }
+.plan__price span { color: var(--muted); font-size: 13px; }
+.plan__list { padding-left: var(--space-3); list-style: disc; line-height: 1.6; }
+.plan__btn { width: 100%; margin-top: auto; }
+.plan .btn--primary { border-color: var(--line); }
+.nav a:not(.btn):hover, .motion__toggle:hover { color: var(--cyan); }
+.nav a:not(.btn):active, .motion__toggle:active { color: var(--lime); }
+.logo:hover .logo__word, .logo:active .logo__word { color: var(--lime); }
+
+@media (max-width: 768px) {
+  .pricing__grid { flex-direction: column; }
+  .plan--featured { order: -1; }
+}
+
+/* ЛР 7: заголовок, текст і кнопка з’являються по черзі. */
+@keyframes hero-enter {
+  from { opacity: 0; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+.hero__title,
+.hero__text,
+.hero__cta { animation: hero-enter 300ms ease-out backwards; }
+.hero__text { animation-delay: 80ms; }
+.hero__cta { animation-delay: 160ms; }
+.hero__cta:focus-visible { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero__title, .hero__text, .hero__cta { animation: none; }
+  .btn, .plan { transition: none; }
+  .plan:hover, .btn:active:not(:disabled) { transform: none; }
+  /* Фоновий постер залишається видимим замість рухомого відео. */
+  .motion__video, .motion__toggle { display: none; }
+}

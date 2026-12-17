@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Viewport задає ширину сторінки за шириною екрана, щоб працювала мобільна верстка. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lynx Ultimate — Hunt the gap. Own the sky.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- defer запускає скрипт керування відео після розбору HTML. -->
+  <script src="video-controls.js" defer></script>
+  <script src="practice.js" defer></script>
+</head>
+<body>
+
+  <!-- Шапка сайту: логотип, навігація та перехід до запису на тренування. -->
+  <header class="header" id="top">
+    <div class="container">
+      <a class="logo" href="#top" aria-label="Lynx home">
+        <svg class="logo__cat" viewBox="0 0 42 42" fill="none" stroke="#c8ff22" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 36V8l9 7h12l9-7v28l-8 3H14z"/>
+          <path d="M15 24l3 2M27 24l-3 2M19 32h4"/>
+        </svg>
+        <span class="logo__word">LYNX</span>
+      </a>
+
+      <!-- Натискання на label перемикає прапорець. CSS відкриває меню через стан :checked. -->
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Toggle navigation" aria-controls="site-nav">
+      <label class="burger" for="nav-toggle" aria-hidden="true"><span></span></label>
+      <!-- Посилання з # ведуть до секцій цієї сторінки з відповідним id. -->
+      <nav class="nav" id="site-nav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#tournaments">Tournaments</a>
+        <a href="#roster">Roster</a>
+        <a href="#pricing">Pricing</a>
+        <a class="btn btn--accent" href="#join">Join practice <span class="btn__arrow" aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Головний екран: слоган, короткий опис і кнопка запису. Фонове фото задається в CSS. -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__copy">
+          <span class="tag">Open division · Est. 2021</span>
+          <h1 class="hero__title">Hunt the gap. Own the sky.</h1>
+          <p class="hero__text">Fast breaks. fearless layouts. one team. Lynx Ultimate plays with instinct, precision, and Spirit of the Game.</p>
+          <a class="btn btn--accent hero__cta" href="#join">Run with Lynx <span class="btn__arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero__footer">
+          <span class="scroll-cue">Scroll to enter the territory ↓</span>
+          <span class="season">2026 Season</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Про команду: історія Lynx, принцип Spirit of the Game і командне фото. -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="story">
+          <div class="section-label">
+            <svg viewBox="0 0 28 8" fill="none" stroke="#c8ff22" stroke-width="2" aria-hidden="true"><path d="M2 7l5-6 5 6 5-6 5 6"/></svg>
+            Our territory
+          </div>
+          <h2 class="section-title">Built on trust. Sharpened by competition.</h2>
+          <p class="story__text">Lynx began in 2021 with ten players, one borrowed field, and a shared belief that great Ultimate is equal parts athletic ambition and collective intelligence. Today we compete across the regional circuit while developing the next generation.</p>
+          <div class="spirit">
+            <h3 class="spirit__title">Spirit of the Game</h3>
+            <p class="spirit__text">We self-officiate with integrity, compete with respect, and leave every field stronger than we found it.</p>
+            <a class="btn btn--primary" href="https://wfdf.sport/spirit-of-the-game/">Learn more</a>
+          </div>
+        </div>
+        <img class="photo photo--team" src="images/lynx-team.webp" width="1040" height="850" alt="Lynx teammates posing with a Ukrainian flag" loading="lazy" decoding="async">
+      </div>
+    </section>
+
+    <!-- Результати турнірів: окремий CSS-клас кожної картки визначає її фонове фото. -->
+    <section class="results" id="tournaments">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__group">
+            <div class="section-label">
+              <svg viewBox="0 0 28 8" fill="none" stroke="#c8ff22" stroke-width="2" aria-hidden="true"><path d="M2 7l5-6 5 6 5-6 5 6"/></svg>
+              Results board
+            </div>
+            <h2 class="section-title">Proven under pressure.</h2>
+          </div>
+          <p class="section-header__text">From open division podiums to youth championship participation, every result grows the whole program.</p>
+        </div>
+
+        <div class="results__list">
+          <article class="card result-card result-card--nationals">
+            <h3 class="result-card__name">Ukraine Open Nationals</h3>
+            <p class="result-card__place">3rd place · 2026</p>
+          </article>
+          <article class="card result-card result-card--lion">
+            <h3 class="result-card__name">Lion Cup Open</h3>
+            <p class="result-card__place">4th · 2025</p>
+          </article>
+          <article class="card result-card result-card--eyuc">
+            <h3 class="result-card__name">EYUC</h3>
+            <p class="result-card__place">U20 program · 2025</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Склад команди: фото, номер, ім’я та позиція кожного гравця. -->
+    <section class="roster" id="roster">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__group">
+            <div class="section-label">
+              <svg viewBox="0 0 28 8" fill="none" stroke="#c8ff22" stroke-width="2" aria-hidden="true"><path d="M2 7l5-6 5 6 5-6 5 6"/></svg>
+              The pack
+            </div>
+            <h2 class="section-title">Meet the starting line.</h2>
+          </div>
+          <p class="section-header__note">Open roster · 26 athletes · WFDF rules</p>
+        </div>
+
+        <!-- loading="lazy" дозволяє завантажувати фото гравців, коли вони наближаються до видимої області. -->
+        <div class="players">
+          <article class="card player">
+            <img class="player__photo" src="images/denys-khymych.webp" width="760" height="620" alt="Denys Khymych reaching for the disc" loading="lazy" decoding="async">
+            <div class="player__detail">
+              <div class="player__id">
+                <span class="player__num">00</span>
+                <div>
+                  <p class="player__name">Denys Khymych</p>
+                  <p class="player__pos">Handler/Captain</p>
+                </div>
+              </div>
+              <span class="badge">WFDF</span>
+            </div>
+          </article>
+
+          <article class="card player">
+            <img class="player__photo" src="images/danylo-sten.webp" width="760" height="620" alt="Danylo Sten standing on the field" loading="lazy" decoding="async">
+            <div class="player__detail">
+              <div class="player__id">
+                <span class="player__num">77</span>
+                <div>
+                  <p class="player__name">Danylo Sten’</p>
+                  <p class="player__pos">Cutter/spirit captain</p>
+                </div>
+              </div>
+              <span class="badge">WFDF</span>
+            </div>
+          </article>
+
+          <article class="card player">
+            <img class="player__photo" src="images/oleh-krochak.webp" width="760" height="620" alt="Oleh Krochak watching the disc" loading="lazy" decoding="async">
+            <div class="player__detail">
+              <div class="player__id">
+                <span class="player__num">69</span>
+                <div>
+                  <p class="player__name">Oleh Krochak</p>
+                  <p class="player__pos">Cutter</p>
+                </div>
+              </div>
+              <span class="badge">WFDF</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Відеосекція: фоновий ролик, текст і перехід до розкладу. -->
+    <section class="motion" aria-labelledby="motion-title">
+      <!-- Ролик відтворюється без звуку, по колу та в межах сторінки. poster задає нерухомий кадр. -->
+      <video class="motion__video" autoplay muted loop playsinline preload="metadata"
+             poster="images/lynx-in-motion-poster.webp" aria-hidden="true">
+        <!-- Умова media обирає джерело відео, якщо в системі не ввімкнено зменшення руху. -->
+        <source src="video/lynx-in-motion.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+      </video>
+      <div class="container motion__copy">
+        <h2 class="section-title" id="motion-title">Lynx in motion.</h2>
+        <p>Come to a practice to learn the throws, play your first point, and meet the team.</p>
+        <a class="btn btn--accent" href="#schedule">See the schedule <span class="btn__arrow" aria-hidden="true">↗</span></a>
+        <!-- Скрипт показує цю кнопку, коли відео готове, і перемикає паузу та відтворення. -->
+        <button class="motion__toggle" type="button" hidden>Pause background video</button>
+      </div>
+    </section>
+
+    <!-- Розклад тренувань, демонстраційна форма запису та нижній рядок сайту. -->
+    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="pricing-title">Training packages</h2>
+          <p>Sample prices for this demo. Choose a package to try the practice form.</p>
+        </div>
+        <div class="pricing__grid">
+          <article class="card plan">
+            <h3 class="plan__name">Intro Session</h3>
+            <p class="plan__price">0 UAH <span>/ first visit</span></p>
+            <ul class="plan__list">
+              <li>One group practice</li>
+              <li>Rules and throwing basics</li>
+              <li>Borrow a disc</li>
+            </ul>
+            <a class="btn btn--ghost plan__btn" href="#practice-package" data-package="intro">Choose Intro Session</a>
+          </article>
+          <article class="card plan plan--featured">
+            <span class="plan__badge">Recommended</span>
+            <h3 class="plan__name">Club Training</h3>
+            <p class="plan__price">600 UAH <span>/ month</span></p>
+            <ul class="plan__list">
+              <li>Weekly group practices</li>
+              <li>Skills and team drills</li>
+              <li>Practice scrimmages</li>
+            </ul>
+            <a class="btn btn--accent plan__btn" href="#practice-package" data-package="club">Choose Club Training</a>
+          </article>
+          <article class="card plan">
+            <h3 class="plan__name">Competition Prep</h3>
+            <p class="plan__price">950 UAH <span>/ month</span></p>
+            <ul class="plan__list">
+              <li>All club practices</li>
+              <li>Extra tactical sessions</li>
+              <li>Individual feedback</li>
+            </ul>
+            <a class="btn btn--primary plan__btn" href="#practice-package" data-package="competitive">Choose Competition Prep</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="join" id="join">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__group">
+            <div class="section-label">
+              <svg viewBox="0 0 28 8" fill="none" stroke="#c8ff22" stroke-width="2" aria-hidden="true"><path d="M2 7l5-6 5 6 5-6 5 6"/></svg>
+              Find your lane
+            </div>
+            <h2 class="section-title">Your first point starts here.</h2>
+          </div>
+          <p class="section-header__intro">New to Ultimate or ready for a more competitive program? Come run a no-pressure practice.</p>
+        </div>
+
+        <div class="join__content">
+          <div class="card schedule" id="schedule">
+            <div class="schedule__scroll" tabindex="0" role="region" aria-labelledby="schedule-caption">
+              <table class="schedule__table">
+                <caption id="schedule-caption">Training schedule</caption>
+                <thead>
+                  <tr><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Session</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Tue</th><td>6:30–8:30 PM</td><td>Team drills</td></tr>
+                  <tr><th scope="row">Thu</th><td>6:30–8:30 PM</td><td>Skills practice</td></tr>
+                  <tr><th scope="row">Sun</th><td>10:00 AM–12 PM</td><td>Scrimmage</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <form class="card form" id="practice-form" method="post"
+                action="https://docs.google.com/forms/d/e/1FAIpQLScTQ_e91BLZaTaFWilKe-KzMPuKJpYBeGavVvILHhnWGVb3xg/formResponse"
+                aria-labelledby="practice-title" aria-describedby="practice-note">
+            <h3 id="practice-title">Join a practice</h3>
+            <p class="form__note" id="practice-note">Requests are submitted through Google Forms. Fields marked * are required.</p>
+
+            <fieldset>
+              <legend>Contact details</legend>
+              <div class="form__names">
+                <div>
+                  <label for="first-name">First name *</label>
+                  <input id="first-name" name="first_name" type="text" autocomplete="given-name" required maxlength="60">
+                </div>
+                <div>
+                  <label for="last-name">Last name *</label>
+                  <input id="last-name" name="last_name" type="text" autocomplete="family-name" required maxlength="60">
+                </div>
+              </div>
+              <label for="practice-email">Email *</label>
+              <input id="practice-email" name="email" type="email" autocomplete="email" required>
+              <label for="practice-phone">Phone</label>
+              <input id="practice-phone" name="phone" type="tel" autocomplete="tel"
+                     pattern="\+?[0-9]{10,13}" placeholder="+380671234567"
+                     title="Use 10 to 13 digits with an optional leading plus sign." aria-describedby="phone-hint">
+              <p class="form__note" id="phone-hint">Use 10 to 13 digits with an optional leading +.</p>
+            </fieldset>
+
+            <fieldset>
+              <legend>Practice preferences</legend>
+              <label for="practice-experience">Experience *</label>
+              <select id="practice-experience" name="experience" required>
+                <option value="">Choose your experience</option>
+                <option value="new">New to Ultimate</option>
+                <option value="casual">Played casually</option>
+                <option value="competitive">Played competitively</option>
+              </select>
+              <label for="practice-package">Training package *</label>
+              <select id="practice-package" name="package" required>
+                <option value="">Choose a package</option>
+                <option value="intro">Intro Session</option>
+                <option value="club">Club Training</option>
+                <option value="competitive">Competition Prep</option>
+              </select>
+              <label for="practice-message">Message</label>
+              <textarea id="practice-message" name="message" rows="2" minlength="10" maxlength="500"
+                        aria-describedby="message-hint"></textarea>
+              <p class="form__note" id="message-hint">Optional. Use 10 to 500 characters if you leave a message.</p>
+            </fieldset>
+
+            <label class="form__check" for="practice-ack">
+              <input id="practice-ack" name="contact_consent" type="checkbox" required>
+              I agree to send my details through Google Forms so Lynx can contact me about practice. *
+            </label>
+            <button type="submit" class="btn btn--accent" disabled>Send practice request</button>
+            <noscript>
+              <p class="form__note"><a href="https://docs.google.com/forms/d/e/1FAIpQLScTQ_e91BLZaTaFWilKe-KzMPuKJpYBeGavVvILHhnWGVb3xg/viewform">Open the sign-up form in Google Forms.</a></p>
+            </noscript>
+          </form>
+        </div>
+
+        <div class="footer-line">
+          <span class="footer-line__copy">© 2026 LYNX ULTIMATE · PLAY HARD. CALL FAIR.</span>
+          <span class="footer-line__social">INSTAGRAM &nbsp;·&nbsp; YOUTUBE &nbsp;·&nbsp; EMAIL</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
